@@ -9,8 +9,8 @@ wakes up its own WiFi for a short window and passes the controller's serial
 port through to the network, so the Betaflight app connects to your drone
 exactly like it would over a cable: every configurator tab and the CLI.
 
-An **OZtronic** product. Current firmware version: **0.2.7** — the only
-version published in this repository.
+An **OZtronic** product. Current firmware version: **1.0.0** — the first
+official release of the product.
 
 📄 **Full step-by-step manual (in Polish):** [instrukcja-fcbridge.pdf](docs/instrukcja-fcbridge.pdf) — wiring, first start, the panel, connecting the app and troubleshooting.
 
@@ -38,7 +38,7 @@ version published in this repository.
 ## Supported boards
 
 The same firmware runs on two boards — the panel shows the board next to
-the version (e.g. `FW 0.2.7-C3`), and the update file is board-specific:
+the version (e.g. `FW 1.0.0-C3`), and the update file is board-specific:
 a module accepts only the file for **its own** board.
 
 | Board | Status | Update file (panel / OTA) | First flash (USB) |
@@ -72,16 +72,17 @@ controller keeps working in parallel — you can plug and unplug the cable
 without affecting the bridge. Flashing the flight controller's own
 firmware stays on USB; the bridge does not do that.
 
-## The radio: 40 seconds, on demand only
+## The radio: a short window, on demand only
 
 - Day to day the module's WiFi is **completely off** — it broadcasts
   nothing and takes no space in the 2.4 GHz band.
-- After power-up the radio wakes up **by itself for 40 seconds** — that
-  is your window to connect. An open app session keeps the radio on,
-  also in the background; a session with no traffic for 5 minutes counts
-  as abandoned and the 40-second countdown resumes.
-- After you disconnect and 40 idle seconds pass, the radio turns off
-  completely. The BOOT button on the module wakes it up again at any
+- After power-up the radio wakes up **by itself for the time you set**
+  (40 seconds by default; 20–300 seconds in the panel) — that is your
+  window to connect. An open app session keeps the radio on, also in
+  the background; a session with no traffic for 5 minutes counts as
+  abandoned and the window countdown resumes.
+- After you disconnect and the set idle time passes, the radio turns
+  off completely. The BOOT button on the module wakes it up again at any
   time (a second press turns it off).
 - **Arming kills the radio instantly:** the module sees the MSP traffic,
   and the moment the flight controller arms, WiFi goes off — regardless
@@ -103,8 +104,8 @@ module's real values, so you never have to remember an IP.
 - **Status** — whether the flight controller answers on MSP, who is
   connected, bytes transferred, arming state, the mDNS name, and the
   bridge mode switch (below).
-- **Radio** — WiFi power, your own password for the module's network
-  (default `most1234` — set your own), the "kill radio on arm" switch,
+- **Radio** — WiFi power, the password for the module's own network — the
+  field shows the current password (default `most1234` — set your own), the "kill radio on arm" switch,
   and the home network: SSID, password and the module's address in it
   (static IP with gateway/mask/DNS on Auto, or manual).
 - **Update** — firmware update from a file, with a progress bar.
@@ -126,19 +127,21 @@ will talk to:
 
 ## Connecting the Betaflight app
 
-In the panel, on the Status tab, the **“Open Betaflight”** button opens
-the app with this module's address already filled in; the QR code next
-to it carries the same address for a second device. The module is also
+In the panel, on the Status tab, the connection card leads you through
+**two steps**: **“Step 1: Accept the certificate”** and then **“Step 2:
+Open Betaflight”** — the step 2 button opens the app with this module's
+address already filled in; the QR code next to it carries the same
+address for a second device. The module is also
 announced over mDNS, so the app can find it on your network by itself.
 
 - **Desktop app** — connects over TCP (`tcp://<module address>:5761`)
   or WebSocket (`ws://<module address>/serial`).
 - **Web app** (app.betaflight.com, HTTPS) — connects only over the
   encrypted WebSocket, **WSS** (`wss://<module address>:5762/serial`).
-  WSS arrives with firmware **0.2.8**; before the first connection,
-  open the module's certificate page in the same browser once and accept
-  the warning — the certificate is self-signed, the module issues it
-  only for itself.
+  Before the first connection, do **Step 1** on the connection card:
+  accept the module's certificate in this browser (once) — the
+  certificate is self-signed, the module issues it only for itself;
+  without this step the app will only show “Connection failed”.
 
 ![Panel — Open Betaflight card](screenshots/panel-polaczenie.png)
 
@@ -147,8 +150,8 @@ announced over mDNS, so the app can find it on your network by itself.
 Later updates are done **from the module's own panel**: open the panel,
 go to the "Update" tab and upload the single file for your board from
 the `firmware/` folder of this repository (or from the release's Assets
-section): `fcbridge-ota-0.2.7.bin` for the ESP32-C3 or
-`fcbridge-wroom-ota-0.2.7.bin` for the ESP32-WROOM. The panel shows the
+section): `fcbridge-ota-1.0.0.bin` for the ESP32-C3 or
+`fcbridge-wroom-ota-1.0.0.bin` for the ESP32-WROOM. The panel shows the
 upload progress, the module restarts, and your settings are kept.
 
 **First install (recommended):** flash the firmware straight from your
@@ -159,8 +162,8 @@ to download or install.
 
 For advanced users only: first install of a blank module, or a module
 that does not respond. The full esptool image lives separately, in the
-`firmware/esptool/` folder (`fcbridge-full-0x0-0.2.7.bin` for the C3,
-`fcbridge-wroom-full-0x0-0.2.7.bin` for the WROOM, address 0x0).
+`firmware/esptool/` folder (`fcbridge-full-0x0-1.0.0.bin` for the C3,
+`fcbridge-wroom-full-0x0-1.0.0.bin` for the WROOM, address 0x0).
 Note: a full image erases the module's memory, including all settings.
 You do not need this file day to day.
 

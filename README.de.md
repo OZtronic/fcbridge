@@ -10,8 +10,8 @@ seriellen Port des Controllers ins Netzwerk durch, sodass sich die
 Betaflight-App mit deiner Drohne genau wie über ein Kabel verbindet:
 alle Konfigurator-Tabs und die Kommandozeile (CLI).
 
-Ein Produkt von **OZtronic**. Aktuelle Firmware-Version: **0.2.7** — die
-einzige in diesem Repository veröffentlichte Version.
+Ein Produkt von **OZtronic**. Aktuelle Firmware-Version: **1.0.0** — die
+erste offizielle Version des Produkts.
 
 📄 **Ausführliche Schritt-für-Schritt-Anleitung (auf Polnisch):** [instrukcja-fcbridge.pdf](docs/instrukcja-fcbridge.pdf) — Verkabelung, erster Start, Panel, App-Verbindung und Fehlersuche.
 
@@ -40,7 +40,7 @@ einzige in diesem Repository veröffentlichte Version.
 ## Unterstützte Boards
 
 Dieselbe Firmware läuft auf zwei Boards — das Panel zeigt das Board
-neben der Version (z. B. `FW 0.2.7-C3`), und die Update-Datei ist
+neben der Version (z. B. `FW 1.0.0-C3`), und die Update-Datei ist
 board-spezifisch: Ein Modul nimmt nur die Datei für **sein eigenes**
 Board an.
 
@@ -77,17 +77,18 @@ jederzeit stecken und ziehen, ohne die Bridge zu stören. Das Flashen
 der Controller-Firmware selbst bleibt USB-Sache; die Bridge tut das
 nicht.
 
-## Der Funk: 40 Sekunden, nur auf Wunsch
+## Der Funk: ein kurzes Fenster, nur auf Wunsch
 
 - Im Alltag ist das WiFi des Moduls **komplett aus** — es sendet nichts
   und belegt nichts im 2,4-GHz-Band.
-- Nach dem Einschalten wacht der Funk **von selbst für 40 Sekunden**
-  auf — das ist dein Verbindungsfenster. Eine offene App-Sitzung hält
-  den Funk eingeschaltet, auch im Hintergrund; eine Sitzung ganz ohne
-  Verkehr gilt nach 5 Minuten als verlassen, und der
-  40-Sekunden-Countdown läuft weiter.
-- Nach dem Trennen und 40 Sekunden Leerlauf schaltet der Funk komplett
-  ab. Der BOOT-Taster am Modul weckt ihn jederzeit wieder (zweiter
+- Nach dem Einschalten wacht der Funk **von selbst für die eingestellte
+  Zeit** auf (Standard 40 Sekunden; im Panel 20–300 Sekunden) — das ist
+  dein Verbindungsfenster. Eine offene App-Sitzung hält den Funk
+  eingeschaltet, auch im Hintergrund; eine Sitzung ganz ohne Verkehr
+  gilt nach 5 Minuten als verlassen, und der Countdown des Fensters
+  läuft weiter.
+- Nach dem Trennen und der eingestellten Leerlaufzeit schaltet der
+  Funk komplett ab. Der BOOT-Taster am Modul weckt ihn jederzeit wieder (zweiter
   Druck: aus).
 - **Scharfmachen tötet den Funk sofort:** Das Modul sieht den
   MSP-Verkehr, und in dem Moment, in dem der Controller scharf macht,
@@ -110,8 +111,9 @@ echten Werten des Moduls, du musst dir keine IP merken.
 - **Status** — ob der Flugcontroller auf MSP antwortet, wer verbunden
   ist, übertragene Daten, Scharf-Status, der mDNS-Name und der
   Modus-Schalter der Bridge (unten).
-- **Radio** — WiFi-Leistung, dein eigenes Passwort für das Netzwerk des
-  Moduls (Standard `most1234` — stelle dein eigenes ein), der Schalter
+- **Radio** — WiFi-Leistung, das Passwort für das eigene Netzwerk des
+  Moduls — das Feld zeigt das aktuelle Passwort (Standard `most1234` —
+  stelle dein eigenes ein), der Schalter
   „Funk beim Scharfmachen töten“ und das Heimnetzwerk: SSID, Passwort
   und die Adresse des Moduls darin (feste IP mit Gateway/Maske/DNS auf
   Auto oder manuell).
@@ -135,9 +137,11 @@ sprechen soll:
 
 ## Die Betaflight-App verbinden
 
-Im Panel, im Status-Tab, öffnet der Button **„Betaflight öffnen“** die
-App mit der fertigen Adresse dieses Moduls; der QR-Code daneben trägt
-dieselbe Adresse für ein zweites Gerät. Das Modul meldet sich außerdem
+Im Panel, im Status-Tab, führt die Verbindungskarte in **zwei
+Schritten**: **„Schritt 1: Zertifikat akzeptieren“** und dann
+**„Schritt 2: Betaflight öffnen“** — der Button von Schritt 2 öffnet
+die App mit der fertigen Adresse dieses Moduls; der QR-Code daneben
+trägt dieselbe Adresse für ein zweites Gerät. Das Modul meldet sich außerdem
 per mDNS, sodass die App es im Netzwerk von selbst finden kann.
 
 - **Desktop-App** — verbindet sich über TCP
@@ -145,10 +149,11 @@ per mDNS, sodass die App es im Netzwerk von selbst finden kann.
   (`ws://<Moduladresse>/serial`).
 - **Web-App** (app.betaflight.com, HTTPS) — verbindet sich nur über den
   verschlüsselten WebSocket, **WSS** (`wss://<Moduladresse>:5762/serial`).
-  WSS kommt mit Firmware **0.2.8**; öffne vor der ersten Verbindung
-  einmal die Zertifikatsseite des Moduls im selben Browser und
-  akzeptiere die Warnung — das Zertifikat ist selbstsigniert, das Modul
-  stellt es nur für sich selbst aus.
+  Mache vor der ersten Verbindung **Schritt 1** auf der
+  Verbindungskarte: Akzeptiere das Zertifikat des Moduls in diesem
+  Browser (einmalig) — das Zertifikat ist selbstsigniert, das Modul
+  stellt es nur für sich selbst aus; ohne diesen Schritt zeigt die
+  App nur „Connection failed“.
 
 ![Panel — Karte „Betaflight öffnen“](screenshots/panel-polaczenie.png)
 
@@ -157,8 +162,8 @@ per mDNS, sodass die App es im Netzwerk von selbst finden kann.
 Weitere Updates laufen **über das Panel des Moduls**: Panel öffnen,
 Tab „Aktualisierung“ wählen und die eine Datei für dein Board aus dem
 Ordner `firmware/` dieses Repositorys (oder aus den Assets des Release)
-hochladen: `fcbridge-ota-0.2.7.bin` für den ESP32-C3 oder
-`fcbridge-wroom-ota-0.2.7.bin` für den ESP32-WROOM. Das Panel zeigt den
+hochladen: `fcbridge-ota-1.0.0.bin` für den ESP32-C3 oder
+`fcbridge-wroom-ota-1.0.0.bin` für den ESP32-WROOM. Das Panel zeigt den
 Fortschritt, das Modul startet neu, und deine Einstellungen bleiben
 erhalten.
 
@@ -170,8 +175,8 @@ klicken. Nichts herunterzuladen, nichts zu installieren.
 
 Nur für Fortgeschrittene: erste Installation auf ein leeres Modul oder
 ein Modul, das nicht reagiert. Das volle esptool-Image liegt separat im
-Ordner `firmware/esptool/` (`fcbridge-full-0x0-0.2.7.bin` für den C3,
-`fcbridge-wroom-full-0x0-0.2.7.bin` für den WROOM, Adresse 0x0).
+Ordner `firmware/esptool/` (`fcbridge-full-0x0-1.0.0.bin` für den C3,
+`fcbridge-wroom-full-0x0-1.0.0.bin` für den WROOM, Adresse 0x0).
 Hinweis: Ein volles Image löscht den Speicher des Moduls, inklusive
 aller Einstellungen. Im Alltag brauchst du diese Datei nicht.
 

@@ -9,8 +9,8 @@ krótko własne WiFi i przepuszcza port szeregowy kontrolera do sieci, więc
 aplikacja Betaflight łączy się z dronem dokładnie tak, jak po kablu:
 wszystkie zakładki konfiguratora i wiersz poleceń CLI.
 
-Produkt **OZtronic**. Bieżąca wersja firmware: **0.2.7** — jedyna wersja
-publikowana w tym repozytorium.
+Produkt **OZtronic**. Bieżąca wersja firmware: **1.0.0** — pierwsza
+oficjalna wersja produktu.
 
 📄 **Pełna instrukcja krok po kroku:** [instrukcja-fcbridge.pdf](docs/instrukcja-fcbridge.pdf) — podłączenie, pierwsze uruchomienie, panel, łączenie aplikacji i rozwiązywanie problemów.
 
@@ -37,7 +37,7 @@ publikowana w tym repozytorium.
 ## Obsługiwane płytki
 
 Ten sam firmware działa na dwóch płytkach — panel pokazuje płytkę obok
-wersji (np. `FW 0.2.7-C3`), a plik aktualizacji jest przypisany do
+wersji (np. `FW 1.0.0-C3`), a plik aktualizacji jest przypisany do
 płytki: moduł przyjmie tylko plik dla **własnej** płytki.
 
 | Płytka | Status | Plik aktualizacji (panel / OTA) | Pierwsze wgranie (USB) |
@@ -70,15 +70,16 @@ przenosi bajty między UART-em a siecią. USB kontrolera działa równolegle
 dalej — kabel możesz podłączać i odłączać bez wpływu na most. Wgrywanie
 firmware samego kontrolera zostaje na USB; most tego nie robi.
 
-## Radio: 40 sekund, tylko na żądanie
+## Radio: krótkie okno, tylko na żądanie
 
 - Na co dzień WiFi modułu jest **całkowicie wyłączone** — nic nie
   rozgłasza i nie zajmuje pasma 2,4 GHz.
-- Po podaniu zasilania radio wstaje **samo na 40 sekund** — to Twoje
-  okno na połączenie. Otwarta sesja aplikacji trzyma radio włączone,
-  także w tle; sesja bez żadnego ruchu przez 5 minut jest uznawana za
-  porzuconą i wtedy wraca licznik 40 sekund.
-- Po rozłączeniu i 40 sekundach bezczynności radio gaśnie całkowicie.
+- Po podaniu zasilania radio wstaje **samo na ustawiony czas** (domyślnie 40 sekund;
+  w panelu ustawisz od 20 do 300 sekund) — to Twoje okno na połączenie.
+  Otwarta sesja aplikacji trzyma radio włączone, także w tle; sesja bez
+  żadnego ruchu przez 5 minut jest uznawana za porzuconą i wtedy wraca
+  licznik czasu okna.
+- Po rozłączeniu i ustawionym czasie bezczynności radio gaśnie całkowicie.
   Przycisk BOOT na module budzi je ponownie w każdej chwili (drugie
   naciśnięcie — wyłącza).
 - **Uzbrojenie gasi radio natychmiast:** moduł widzi ruch MSP i w chwili,
@@ -100,8 +101,8 @@ nie musisz pamiętać żadnego IP.
 - **Status** — czy kontroler odpowiada na MSP, kto jest połączony, ile
   danych przeszło, stan uzbrojenia, nazwa mDNS i przełącznik trybu mostu
   (niżej).
-- **Radio** — moc WiFi, własne hasło sieci modułu (domyślnie `most1234`
-  — ustaw własne), przełącznik „zabij radio przy uzbrojeniu” oraz sieć
+- **Radio** — moc WiFi, hasło własnej sieci modułu — pole pokazuje
+  aktualne hasło (domyślnie `most1234` — ustaw własne), przełącznik „zabij radio przy uzbrojeniu” oraz sieć
   domowa: SSID, hasło i adres modułu w niej (IP stałe z bramą/maską/DNS
   na Auto albo ręcznie).
 - **Aktualizacja** — wgranie firmware z pliku, z paskiem postępu.
@@ -122,9 +123,10 @@ się aplikacja:
 
 ## Łączenie z aplikacją Betaflight
 
-W panelu, w zakładce Status, przycisk **„Otwórz Betaflight”** otwiera
-aplikację z gotowym adresem tego modułu; kod QR obok niesie ten sam adres
-dla drugiego urządzenia. Moduł zgłasza się też przez mDNS, więc aplikacja
+W panelu, w zakładce Status, karta połączenia prowadzi przez **dwa
+kroki**: **„Krok 1: Przyjmij certyfikat”** i dopiero **„Krok 2: Otwórz
+Betaflight”** — przycisk kroku 2 otwiera aplikację z gotowym adresem
+tego modułu; kod QR obok niesie ten sam adres dla drugiego urządzenia. Moduł zgłasza się też przez mDNS, więc aplikacja
 potrafi znaleźć go w sieci sama.
 
 - **Aplikacja desktopowa** — łączy się przez TCP
@@ -132,10 +134,10 @@ potrafi znaleźć go w sieci sama.
   (`ws://<adres modułu>/serial`).
 - **Aplikacja webowa** (app.betaflight.com, HTTPS) — łączy się tylko
   szyfrowanym WebSocketem, **WSS** (`wss://<adres modułu>:5762/serial`).
-  WSS trafia do firmware **0.2.8**; przed pierwszym połączeniem otwórz
-  raz w tej samej przeglądarce stronę certyfikatu modułu i zaakceptuj
-  ostrzeżenie — certyfikat jest samopodpisany, moduł wystawia go tylko
-  dla siebie.
+  Przed pierwszym połączeniem zrób **Krok 1** z karty połączenia:
+  przyjmij certyfikat modułu w tej przeglądarce (jednorazowo) —
+  certyfikat jest samopodpisany, moduł wystawia go tylko dla siebie;
+  bez tego kroku aplikacja pokaże tylko „Connection failed”.
 
 ![Panel — karta Otwórz Betaflight](screenshots/panel-polaczenie.png)
 
@@ -144,8 +146,8 @@ potrafi znaleźć go w sieci sama.
 Kolejne aktualizacje robi się **z panelu modułu**: otwórz panel, wejdź
 w zakładkę „Aktualizacja” i wgraj jeden plik dla swojej płytki z folderu
 `firmware/` tego repozytorium (albo z sekcji Assets wydania):
-`fcbridge-ota-0.2.7.bin` dla ESP32-C3 albo
-`fcbridge-wroom-ota-0.2.7.bin` dla ESP32-WROOM. Panel pokazuje postęp
+`fcbridge-ota-1.0.0.bin` dla ESP32-C3 albo
+`fcbridge-wroom-ota-1.0.0.bin` dla ESP32-WROOM. Panel pokazuje postęp
 wgrywania, moduł restartuje się sam, a ustawienia zostają.
 
 **Pierwsza instalacja (zalecana):** wgraj firmware prosto z przeglądarki
@@ -156,8 +158,8 @@ trzeba pobierać ani instalować.
 
 Tylko dla zaawansowanych: pierwsza instalacja na pusty moduł albo moduł,
 który nie odpowiada. Pełny obraz esptool leży osobno, w folderze
-`firmware/esptool/` (`fcbridge-full-0x0-0.2.7.bin` dla C3,
-`fcbridge-wroom-full-0x0-0.2.7.bin` dla WROOM, adres 0x0).
+`firmware/esptool/` (`fcbridge-full-0x0-1.0.0.bin` dla C3,
+`fcbridge-wroom-full-0x0-1.0.0.bin` dla WROOM, adres 0x0).
 Uwaga: pełny obraz kasuje pamięć modułu, w tym wszystkie ustawienia.
 Na co dzień ten plik nie jest potrzebny.
 
