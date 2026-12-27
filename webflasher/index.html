@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>FCbridge Web Flasher — OZtronic</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%232ea88a'/%3E%3Cstop offset='.45' stop-color='%231f7a9e'/%3E%3Cstop offset='1' stop-color='%235b4bc4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23g)'/%3E%3Cg transform='translate(2 2) scale(2)' fill='none'%3E%3Ccircle cx='24' cy='24' r='15.5' stroke='%23fff' stroke-width='3.2'/%3E%3Cpath d='M26.5 11 L14.5 27.5 h6 L20.5 37 L33 19.5 h-6.5 z' fill='%23fff'/%3E%3Ccircle cx='35' cy='13' r='2.3' fill='%23fff'/%3E%3Ccircle cx='13' cy='35' r='2.3' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;background:linear-gradient(180deg,#dbe5ee,#eef2f5);background-attachment:fixed;color:#222;margin:0}
+header{position:relative;background:linear-gradient(90deg,#2ea88a,#1f7a9e 45%,#5b4bc4);color:#fff;text-align:center;padding:24px 14px 26px;box-shadow:0 4px 14px rgba(31,122,158,.35)}
+header .row{display:flex;align-items:center;justify-content:center;gap:14px}
+header h1{font-size:29px;margin:0;line-height:1}
+header .sub{font-size:13px;letter-spacing:5px;margin-top:5px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #dde5ec;border-radius:16px;box-shadow:0 2px 10px rgba(20,40,60,.07);padding:16px 18px;margin-bottom:16px}
+.card h2{font-size:17px;font-weight:800;margin:0 0 4px}.card h2::before{content:'';display:inline-block;width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,#2ea88a,#5b4bc4);margin-right:8px;vertical-align:-2px}
+.card p{margin:0 0 4px;color:#444;font-size:14px;line-height:1.5}
+.card .hint{font-size:13px;color:#6a7683;line-height:1.5;margin-top:10px}
+.card ol{margin:8px 0 8px 20px;padding:0}
+.card li{margin:7px 0;color:#444;font-size:14px;line-height:1.5}
+button{background:#f2f5f7;color:#33414f;border:1px solid #d5dbe1;border-radius:8px;padding:10px 14px;font-size:14px;margin:0 6px 6px 0;cursor:pointer}
+button.pri{background:linear-gradient(90deg,#2ea88a,#1f7a9e);color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(31,122,158,.35)}
+button:active{filter:brightness(1.07)}
+code,.mono{background:#eef3f6;border:1px solid #c9d2da;border-radius:6px;padding:1px 6px;font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:#222}
+a{color:#1f7a9e}
+.install{text-align:center;margin:18px 0 8px}
+select.wybor-plytki{margin-top:6px;padding:10px 12px;font-size:15px;border:1px solid #c9d2da;border-radius:8px;background:#fff;color:#222;width:min(340px,100%);cursor:pointer}
+esp-web-install-button button[slot="activate"]{background:linear-gradient(90deg,#2ea88a,#1f7a9e);color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(31,122,158,.35);border-radius:8px;padding:13px 30px;font-size:16px;font-weight:700;cursor:pointer}
+esp-web-install-button button[slot="activate"]:active{filter:brightness(1.07)}
+esp-web-install-button [slot="unsupported"],esp-web-install-button [slot="not-allowed"]{display:block;background:#fbe3e3;color:#a33333;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5}
+footer{max-width:640px;margin:0 auto;padding:0 16px 20px;font-size:12px;color:#8a95a1;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="row">
+<svg viewBox="0 0 48 48" width="52" height="52" fill="none"><circle cx="24" cy="24" r="15.5" stroke="#fff" stroke-width="3.2"/><path d="M26.5 11 L14.5 27.5 h6 L20.5 37 L33 19.5 h-6.5 z" fill="#fff"/><circle cx="35" cy="13" r="2.3" fill="#fff"/><circle cx="13" cy="35" r="2.3" fill="#fff"/></svg>
+<div style="text-align:left"><h1>FCbridge</h1><div class="sub">WEB FLASHER · OZTRONIC</div><div class="sub">FIRMWARE 0.2.7</div></div>
+</div></header>
+<main>
+
+<div class="card" lang="pl">
+  <h2>Wgraj firmware z przeglądarki — bez instalowania czegokolwiek</h2>
+  <p>Ta strona wgrywa firmware <b>FCbridge</b> na moduł prosto z przeglądarki.
+  Nie musisz pobierać plików ani instalować żadnych programów. Firmware działa
+  na kilku płytkach — <b>wybierz z listy SWOJĄ płytkę</b> (build dla innej
+  płytki na Twojej nie wstanie):</p>
+  <ol>
+    <li>Podłącz moduł kablem USB do komputera.</li>
+    <li>Otwórz tę stronę w przeglądarce <b>Chrome</b>, <b>Edge</b> albo <b>Opera</b> na komputerze
+        (Firefox, Safari i telefon nie zadziałają — nie udostępniają stronom portu USB).</li>
+    <li>Wybierz poniżej swoją płytkę z listy, kliknij „Zainstaluj”, wskaż port modułu i poczekaj na koniec wgrywania.</li>
+    <li>Po wgraniu i podaniu zasilania moduł zgłosi na 40 sekund sieć WiFi <b>FCbridge-XXXX</b> (hasło: <span class="mono">most1234</span>).
+        Połącz się z nią i otwórz panel: <span class="mono">http://fcbridge.local</span> albo <span class="mono">http://10.0.0.1</span>.</li>
+  </ol>
+  <div class="install">
+    <p style="margin-bottom:10px"><label><b>Twoja płytka:</b><br>
+    <select class="wybor-plytki" aria-label="Wybór płytki"></select></label></p>
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate" data-prefix="Zainstaluj">Zainstaluj FCbridge 0.2.7 (ESP32-C3)</button>
+      <span slot="unsupported">Ta przeglądarka nie obsługuje wgrywania przez USB. Otwórz stronę w Chrome, Edge albo Operze na komputerze.</span>
+      <span slot="not-allowed">Wgrywanie działa tylko przez HTTPS albo localhost — otwórz stronę z adresu oztronic.github.io.</span>
+    </esp-web-install-button>
+  </div>
+  <p class="hint">Uwagi: pierwsze wgranie tą drogą stawia moduł od zera, jak nowy — kasuje jego ustawienia.
+  Kolejne aktualizacje robi się już z panelu modułu (karta „Aktualizacja”), bez kabla.
+  Jeśli moduł nie pojawi się na liście portów, przytrzymaj przycisk BOOT na module podczas podłączania kabla.</p>
+</div>
+
+<div class="card" lang="en">
+  <h2>Flash the firmware from your browser — nothing to install</h2>
+  <p>This page flashes the <b>FCbridge</b> firmware onto a module straight from
+  your browser. No downloads, no tools to install. The firmware runs on several
+  boards — <b>pick YOUR board from the list</b> (a build for another board
+  will not start on yours):</p>
+  <ol>
+    <li>Connect the module to your computer with a USB cable.</li>
+    <li>Open this page in <b>Chrome</b>, <b>Edge</b> or <b>Opera</b> on a computer
+        (Firefox, Safari and phones will not work — they do not give web pages access to USB ports).</li>
+    <li>Pick your board from the list below, click “Install”, choose the module's port and wait until flashing finishes.</li>
+    <li>After flashing and powering up, the module advertises a WiFi network <b>FCbridge-XXXX</b> for 40 seconds (password: <span class="mono">most1234</span>).
+        Join it and open the panel: <span class="mono">http://fcbridge.local</span> or <span class="mono">http://10.0.0.1</span>.</li>
+  </ol>
+  <div class="install">
+    <p style="margin-bottom:10px"><label><b>Your board:</b><br>
+    <select class="wybor-plytki" aria-label="Board selection"></select></label></p>
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate" data-prefix="Install">Install FCbridge 0.2.7 (ESP32-C3)</button>
+      <span slot="unsupported">This browser cannot flash over USB. Please open this page in Chrome, Edge or Opera on a computer.</span>
+      <span slot="not-allowed">Flashing works only over HTTPS or localhost — open this page from oztronic.github.io.</span>
+    </esp-web-install-button>
+  </div>
+  <p class="hint">Notes: the first flash this way sets the module up from scratch, like new — it erases
+  its settings. Later updates are done from the module's own panel (the “Update” tab), with no cable.
+  If the module does not show up in the port list, hold the BOOT button on the module while plugging in the cable.</p>
+</div>
+
+</main>
+<footer>© 2026 OZtronic · FCbridge is an independent product; flight-controller and app names are used only to describe compatibility.<br>
+<a href="https://github.com/OZtronic/fcbridge">github.com/OZtronic/fcbridge</a></footer>
+<script>
+// Lista płytek: dopisanie kolejnej płytki = jedna linijka tutaj
+// (opcja sama pojawi się na listach PL i EN, a przycisk zmieni manifest i podpis).
+var PLYTKI = [
+  { wartosc: 'c3',    nazwa: 'ESP32-C3 (Super Mini)', manifest: 'manifest.json',       podpis: 'FCbridge 0.2.7 (ESP32-C3)' },
+  { wartosc: 'wroom', nazwa: 'ESP32-WROOM (DevKit)',  manifest: 'manifest-wroom.json', podpis: 'FCbridge 0.2.7 (ESP32-WROOM)' }
+];
+(function () {
+  var wybory = document.querySelectorAll('select.wybor-plytki');
+  var przyciski = document.querySelectorAll('esp-web-install-button');
+  function ustaw(wartosc) {
+    var p = null;
+    PLYTKI.forEach(function (x) { if (x.wartosc === wartosc) p = x; });
+    if (!p) p = PLYTKI[0];
+    wybory.forEach(function (sel) { sel.value = p.wartosc; });
+    przyciski.forEach(function (b) {
+      b.setAttribute('manifest', p.manifest);
+      var btn = b.querySelector('button[slot="activate"]');
+      if (btn) btn.textContent = btn.getAttribute('data-prefix') + ' ' + p.podpis;
+    });
+  }
+  wybory.forEach(function (sel) {
+    PLYTKI.forEach(function (p) {
+      var o = document.createElement('option');
+      o.value = p.wartosc;
+      o.textContent = p.nazwa;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', function () { ustaw(sel.value); });
+  });
+  ustaw('c3');
+})();
+</script>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js"></script>
+</body>
+</html>
