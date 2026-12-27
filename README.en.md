@@ -16,6 +16,8 @@ official release of the product.
 
 🌐 **Flash the firmware from your browser:** [oztronic.github.io/fcbridge/webflasher](https://oztronic.github.io/fcbridge/webflasher/) — no downloads, no tools to install.
 
+![FCbridge in action: the module panel and the Betaflight app connected to a real flight controller](docs/demo.gif)
+
 ## What makes FCbridge different
 
 - **Mounted permanently on a free UART of the flight controller** — it is
@@ -189,6 +191,10 @@ Firmware terms of use (full text: [FIRMWARE-LICENSE.md](FIRMWARE-LICENSE.md)):
 - the source code **is not published** and remains the property of OZtronic;
 - the firmware may be downloaded and used **for personal use**;
 - you may **not** sell the firmware (alone or as part of third-party products, including boards with the firmware flashed) or modify it.
+
+## Other OZtronic products
+
+- **[CamTrigger](https://github.com/OZtronic/camtrigger)** — an ESP32 module that controls a GoPro camera over Bluetooth: recording starts when the drone arms, camera status in the Betaflight OSD, and control from your transmitter.
 
 ## Legal information
 

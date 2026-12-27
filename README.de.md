@@ -17,6 +17,8 @@ erste offizielle Version des Produkts.
 
 🌐 **Firmware aus dem Browser flashen:** [oztronic.github.io/fcbridge/webflasher](https://oztronic.github.io/fcbridge/webflasher/) — ohne Downloads und ohne Installationen.
 
+![FCbridge in Aktion: das Modul-Panel und die Betaflight-App, verbunden mit einem echten Flugcontroller](docs/demo.gif)
+
 ## Was FCbridge auszeichnet
 
 - **Fest an einem freien UART des Flugcontrollers montiert** — das Modul
@@ -203,6 +205,10 @@ Nutzungsbedingungen der Firmware (vollständiger Text: [FIRMWARE-LICENSE.md](FIR
 - der Quellcode **wird nicht veröffentlicht** und bleibt Eigentum von OZtronic;
 - die Firmware darf heruntergeladen und **für den persönlichen Gebrauch** verwendet werden;
 - du darfst die Firmware **nicht** verkaufen (allein oder als Teil von Produkten Dritter, einschließlich Boards mit geflashter Firmware) oder verändern.
+
+## Weitere Produkte von OZtronic
+
+- **[CamTrigger](https://github.com/OZtronic/camtrigger)** — ein ESP32-Modul, das eine GoPro-Kamera über Bluetooth steuert: Aufnahme startet beim Armen der Drohne, Kamerastatus im Betaflight-OSD und Steuerung über den Sender.
 
 ## Rechtliches
 
