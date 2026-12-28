@@ -9,8 +9,7 @@ krótko własne WiFi i przepuszcza port szeregowy kontrolera do sieci, więc
 aplikacja Betaflight łączy się z dronem dokładnie tak, jak po kablu:
 wszystkie zakładki konfiguratora i wiersz poleceń CLI.
 
-Produkt **OZtronic**. Bieżąca wersja firmware: **1.0.0** — pierwsza
-oficjalna wersja produktu.
+Produkt **OZtronic**. Bieżąca wersja firmware: **1.1.0**.
 
 📄 **Pełna instrukcja krok po kroku:** [instrukcja-fcbridge.pdf](docs/instrukcja-fcbridge.pdf) — podłączenie, pierwsze uruchomienie, panel, łączenie aplikacji i rozwiązywanie problemów.
 
@@ -39,7 +38,7 @@ oficjalna wersja produktu.
 ## Obsługiwane płytki
 
 Ten sam firmware działa na dwóch płytkach — panel pokazuje płytkę obok
-wersji (np. `FW 1.0.0-C3`), a plik aktualizacji jest przypisany do
+wersji (np. `FW 1.1.0-C3`), a plik aktualizacji jest przypisany do
 płytki: moduł przyjmie tylko plik dla **własnej** płytki.
 
 | Płytka | Status | Plik aktualizacji (panel / OTA) | Pierwsze wgranie (USB) |
@@ -148,8 +147,8 @@ potrafi znaleźć go w sieci sama.
 Kolejne aktualizacje robi się **z panelu modułu**: otwórz panel, wejdź
 w zakładkę „Aktualizacja” i wgraj jeden plik dla swojej płytki z folderu
 `firmware/` tego repozytorium (albo z sekcji Assets wydania):
-`fcbridge-ota-1.0.0.bin` dla ESP32-C3 albo
-`fcbridge-wroom-ota-1.0.0.bin` dla ESP32-WROOM. Panel pokazuje postęp
+`fcbridge-ota-1.1.0.bin` dla ESP32-C3 albo
+`fcbridge-wroom-ota-1.1.0.bin` dla ESP32-WROOM. Panel pokazuje postęp
 wgrywania, moduł restartuje się sam, a ustawienia zostają.
 
 **Pierwsza instalacja (zalecana):** wgraj firmware prosto z przeglądarki
@@ -160,8 +159,8 @@ trzeba pobierać ani instalować.
 
 Tylko dla zaawansowanych: pierwsza instalacja na pusty moduł albo moduł,
 który nie odpowiada. Pełny obraz esptool leży osobno, w folderze
-`firmware/esptool/` (`fcbridge-full-0x0-1.0.0.bin` dla C3,
-`fcbridge-wroom-full-0x0-1.0.0.bin` dla WROOM, adres 0x0).
+`firmware/esptool/` (`fcbridge-full-0x0-1.1.0.bin` dla C3,
+`fcbridge-wroom-full-0x0-1.1.0.bin` dla WROOM, adres 0x0).
 Uwaga: pełny obraz kasuje pamięć modułu, w tym wszystkie ustawienia.
 Na co dzień ten plik nie jest potrzebny.
 

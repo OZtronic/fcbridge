@@ -10,8 +10,7 @@ seriellen Port des Controllers ins Netzwerk durch, sodass sich die
 Betaflight-App mit deiner Drohne genau wie über ein Kabel verbindet:
 alle Konfigurator-Tabs und die Kommandozeile (CLI).
 
-Ein Produkt von **OZtronic**. Aktuelle Firmware-Version: **1.0.0** — die
-erste offizielle Version des Produkts.
+Ein Produkt von **OZtronic**. Aktuelle Firmware-Version: **1.1.0**.
 
 📄 **Ausführliche Schritt-für-Schritt-Anleitung (auf Polnisch):** [instrukcja-fcbridge.pdf](docs/instrukcja-fcbridge.pdf) — Verkabelung, erster Start, Panel, App-Verbindung und Fehlersuche.
 
@@ -42,7 +41,7 @@ erste offizielle Version des Produkts.
 ## Unterstützte Boards
 
 Dieselbe Firmware läuft auf zwei Boards — das Panel zeigt das Board
-neben der Version (z. B. `FW 1.0.0-C3`), und die Update-Datei ist
+neben der Version (z. B. `FW 1.1.0-C3`), und die Update-Datei ist
 board-spezifisch: Ein Modul nimmt nur die Datei für **sein eigenes**
 Board an.
 
@@ -164,8 +163,8 @@ per mDNS, sodass die App es im Netzwerk von selbst finden kann.
 Weitere Updates laufen **über das Panel des Moduls**: Panel öffnen,
 Tab „Aktualisierung“ wählen und die eine Datei für dein Board aus dem
 Ordner `firmware/` dieses Repositorys (oder aus den Assets des Release)
-hochladen: `fcbridge-ota-1.0.0.bin` für den ESP32-C3 oder
-`fcbridge-wroom-ota-1.0.0.bin` für den ESP32-WROOM. Das Panel zeigt den
+hochladen: `fcbridge-ota-1.1.0.bin` für den ESP32-C3 oder
+`fcbridge-wroom-ota-1.1.0.bin` für den ESP32-WROOM. Das Panel zeigt den
 Fortschritt, das Modul startet neu, und deine Einstellungen bleiben
 erhalten.
 
@@ -177,8 +176,8 @@ klicken. Nichts herunterzuladen, nichts zu installieren.
 
 Nur für Fortgeschrittene: erste Installation auf ein leeres Modul oder
 ein Modul, das nicht reagiert. Das volle esptool-Image liegt separat im
-Ordner `firmware/esptool/` (`fcbridge-full-0x0-1.0.0.bin` für den C3,
-`fcbridge-wroom-full-0x0-1.0.0.bin` für den WROOM, Adresse 0x0).
+Ordner `firmware/esptool/` (`fcbridge-full-0x0-1.1.0.bin` für den C3,
+`fcbridge-wroom-full-0x0-1.1.0.bin` für den WROOM, Adresse 0x0).
 Hinweis: Ein volles Image löscht den Speicher des Moduls, inklusive
 aller Einstellungen. Im Alltag brauchst du diese Datei nicht.
 

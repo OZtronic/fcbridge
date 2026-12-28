@@ -9,8 +9,7 @@ wakes up its own WiFi for a short window and passes the controller's serial
 port through to the network, so the Betaflight app connects to your drone
 exactly like it would over a cable: every configurator tab and the CLI.
 
-An **OZtronic** product. Current firmware version: **1.0.0** — the first
-official release of the product.
+An **OZtronic** product. Current firmware version: **1.1.0**.
 
 📄 **Full step-by-step manual (in Polish):** [instrukcja-fcbridge.pdf](docs/instrukcja-fcbridge.pdf) — wiring, first start, the panel, connecting the app and troubleshooting.
 
@@ -40,7 +39,7 @@ official release of the product.
 ## Supported boards
 
 The same firmware runs on two boards — the panel shows the board next to
-the version (e.g. `FW 1.0.0-C3`), and the update file is board-specific:
+the version (e.g. `FW 1.1.0-C3`), and the update file is board-specific:
 a module accepts only the file for **its own** board.
 
 | Board | Status | Update file (panel / OTA) | First flash (USB) |
@@ -152,8 +151,8 @@ announced over mDNS, so the app can find it on your network by itself.
 Later updates are done **from the module's own panel**: open the panel,
 go to the "Update" tab and upload the single file for your board from
 the `firmware/` folder of this repository (or from the release's Assets
-section): `fcbridge-ota-1.0.0.bin` for the ESP32-C3 or
-`fcbridge-wroom-ota-1.0.0.bin` for the ESP32-WROOM. The panel shows the
+section): `fcbridge-ota-1.1.0.bin` for the ESP32-C3 or
+`fcbridge-wroom-ota-1.1.0.bin` for the ESP32-WROOM. The panel shows the
 upload progress, the module restarts, and your settings are kept.
 
 **First install (recommended):** flash the firmware straight from your
@@ -164,8 +163,8 @@ to download or install.
 
 For advanced users only: first install of a blank module, or a module
 that does not respond. The full esptool image lives separately, in the
-`firmware/esptool/` folder (`fcbridge-full-0x0-1.0.0.bin` for the C3,
-`fcbridge-wroom-full-0x0-1.0.0.bin` for the WROOM, address 0x0).
+`firmware/esptool/` folder (`fcbridge-full-0x0-1.1.0.bin` for the C3,
+`fcbridge-wroom-full-0x0-1.1.0.bin` for the WROOM, address 0x0).
 Note: a full image erases the module's memory, including all settings.
 You do not need this file day to day.
 
